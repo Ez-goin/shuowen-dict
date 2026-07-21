@@ -253,10 +253,9 @@ def render_sidebar(mastameta):
                         st.session_state.char_input = h['char']; st.rerun()
 
         with st.expander("ℹ️ 关于"):
-            st.caption("Ez-goin · 人大文学院 2025 级")
-            st.caption("古文字学方向 · 数字人文实践")
+            st.caption("中国人民大学文学院 Ez-goin · 数字人文实践")
             st.caption("Python · Streamlit · Ollama")
-            st.caption("2026 年 7 月 8 日")
+            st.caption("2026 年 7 月")
 
         st.markdown("---")
         st.caption("© 2026 Ez-goin")
@@ -332,7 +331,7 @@ def main():
     with tab2:
         render_ai_tab()
 
-    st.markdown('<div class="footer">© 2026 Ez-goin · 说文解字全功能数字词典 · 古文字学方向 · 中国人民大学文学院</div>',
+    st.markdown('<div class="footer">© 2026 Ez-goin · 说文解字全功能数字词典 · 数字人文实践</div>',
                 unsafe_allow_html=True)
 
 
