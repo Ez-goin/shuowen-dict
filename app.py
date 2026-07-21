@@ -203,7 +203,7 @@ def render_dict_images(ch):
         return
     st.markdown("#### 📖 古籍扫描页")
     for title, fname, fpath in available:
-        with st.expander(f"{title} — 第{int(fname[5:9])}页"):
+        with st.expander(f"{title} — 第{int(fname[4:8])}页"):
             with open(fpath, "rb") as f:
                 b64 = base64.b64encode(f.read()).decode()
             st.markdown(f'<div style="text-align:center"><img src="data:image/png;base64,{b64}" '
