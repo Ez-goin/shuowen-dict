@@ -33,6 +33,14 @@ CSS = """
 # ============================================================
 @st.cache_resource
 def load_data():
+    # 检查数据文件是否存在（公共版不包含数据）
+    required_files = ["data/mastameta_chars.json", "data/shuowen_clean.json"]
+    missing = [f for f in required_files if not os.path.exists(f)]
+    if missing:
+        st.error(f"⚠️ 数据文件未找到：{', '.join(missing)}")
+        st.info("公共版不包含数据文件。请参考 README.md 准备数据，或联系作者获取完整版。")
+        st.stop()
+
     with open("data/mastameta_chars.json", "r", encoding="utf-8") as f:
         mastameta = json.load(f)
     with open("data/shuowen_clean.json", "r", encoding="utf-8") as f:
@@ -64,11 +72,20 @@ def load_rag():
 @st.cache_resource
 def load_xinzheng_map():
     p = "data/xinzheng_pages.json"
-    return json.load(open(p, "r", encoding="utf-8")) if os.path.exists(p) else {}
+    if not os.path.exists(p):
+        return {}
+    return json.load(open(p, "r", encoding="utf-8"))
 
 @st.cache_data
 def load_bushou_map():
-    with open("data/shuowen_clean.json", "r", encoding="utf-8") as f:
+    # 优先加载预生成的 bushou_map（加速），否则在线构建
+    prebuilt = "data/bushou_map.json"
+    if os.path.exists(prebuilt):
+        return json.load(open(prebuilt, "r", encoding="utf-8"))
+    sw_path = "data/shuowen_clean.json"
+    if not os.path.exists(sw_path):
+        return {}
+    with open(sw_path, "r", encoding="utf-8") as f:
         sw = json.load(f)
     bm = {}
     for r in sw:

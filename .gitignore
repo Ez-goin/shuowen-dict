@@ -45,6 +45,8 @@ Unihan*.txt
 static/img/
 static/fonts/
 img/
+# 但保留 README 用到的截图
+!img/screenshot.png
 
 # MDX 提取产物
 *.mdx.txt
